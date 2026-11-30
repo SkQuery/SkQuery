@@ -57,21 +57,49 @@ Uses `getFrom()` from the movement event, which never existed in vanilla:
 - Character indexing: `char[acter][s] [at index] %numbers% (within|of) %strings%`
 - Array value access: `index %number% of %objects%`
 - Inline if: `%boolean% %object% : %object%`
+- Strict equality: `%object% === %object%`
+- Lambda concatenation: `%lambda% -> %lambda%`
+- Checked predicate: `check[ed] %predicate%`
+- Direction: `direction from %location% to %location%`
+- Former movement: `[the] (past|former) move[ment] [location]`
 - YAML read/write: `yaml (value|nodes|nodes with keys|list) %string% from [file] %string%`
 - Boolean condition: `%*booleans%` / `not %*booleans%`
-- Many math helpers (modulus, nth prime, roman numerals, radix, ...)
+- Math helpers: modulus, nth prime, roman numerals, radix, random characters, and more
+- Inventory name/title, tab completions, text from URL, buffered images, and more
+
+### Effects
+
+- Branching: `branch %number%`
+- Escape: `escape %number% [(level[s]|line[s])]`
+- Evaluate markup: `evaluate %string/markup%` / `^%markup%`
+- Branching lambdas: `do [%number% time[s]] %lambda%`
+- Branch effects: `make %entity% home towards %location%`, `make %entities% home towards %location% normally`
+- Leash: `make %entities% (leash|lead)...`
+- Tame: `tame %entities% to %player%`
+- Shoot item projectiles: `make %livingentitys% shoot [an] item projectile [of] %itemtype% [at speed %number%]`
+- Trail projectiles: `trail projectile with %particles%`
+- Spawn falling blocks: `spawn falling block of %itemtype% at %locations%`
+- Set blocks without updates: `set %blocks% to %itemtype% with no [block] updates`
+- Restore inventories: `restore %inventories% (to|from)...`
+- Display credits: `display credits to %player%`
+- Update texture packs: `send [(resource|texture)...` / `update %string%`
+- Set blocks: `make %livingentitys% shoot...` (see above)
+- MIDI play/stop (see MIDI section)
+- SQL helpers, developer mode, pooling, threading
 
 ### bStats
 
 Metrics are reported to https://bstats.org/plugin/bukkit/SkQuery
 
-### ProtocolLib dependency removed
-
-ProtocolLib is no longer a dependency. These syntaxes still work:
+### Client-side visuals
 
 ```skript
 make %players% see %block% as %itemtype%
 make %players% see lines of %block% as %string%, %string%, %string%[ and], %string%
+make %livingentitys% shoot [an] item projectile [of] %itemtype% [at speed %number%]
+trail projectile with %particles%
+tame %entities% to %player%
+make %entities% (leash|lead)...
 ```
 
 ## History of changes (from Gatt's SkQuery edit)

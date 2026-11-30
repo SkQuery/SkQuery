@@ -8,7 +8,7 @@ plugins {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	options.compilerArgs += ['-source', '' + 21, '-target', '' + 21]
+	options.compilerArgs += ['-source', '' + 25, '-target', '' + 25]
 }
 
 compileTestJava.options.encoding = 'UTF-8'
@@ -31,11 +31,11 @@ repositories {
 
 dependencies {
 
-	//Paper/Bukkit (26.1 is the oldest target, later 26.x versions stay compatible)
-	implementation (group: 'io.papermc.paper', name: 'paper-api', version: '26.1.2.build.74-stable')
+	//Paper
+	implementation (group: 'io.papermc.paper', name: 'paper-api', version: '26.3.build.+')
 
 	//Skript
-	implementation (group: 'com.github.SkriptLang', name: 'Skript', version: '2.16.2') {
+	implementation (group: 'com.github.SkriptLang', name: 'Skript', version: '2.17.1') {
 		transitive = false
 	}
 
