@@ -1,0 +1,5 @@
+test "ExprNotBoolean":
+	set {_x} to not true
+	assert {_x} is false with "not true should be false"
+	set {_y} to !false
+	assert {_y} is true with "!false should be true"

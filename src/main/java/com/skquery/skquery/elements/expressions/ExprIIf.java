@@ -15,7 +15,7 @@ import com.skquery.skquery.util.Collect;
 
 import org.bukkit.event.Event;
 
-@Patterns({"%boolean%[ ]?[ ]%object%[ ]:[ ]%object%"})
+@Patterns({"%boolean%[ ]%object%[ ]\\:[ ]%object%"})
 public class ExprIIf extends SimpleExpression<Object> {
 
     private Expression<Boolean> op;
@@ -24,8 +24,7 @@ public class ExprIIf extends SimpleExpression<Object> {
 
     protected Object[] get(Event e) {
         Object[] array = Collect.newArray(returnType, 1);
-        if (Boolean.TRUE.equals(op.getSingle(e)))  array[0] = truePart.getSingle(e);
-        else array[0] = falsePart.getSingle(e);
+        array[0] = Boolean.TRUE.equals(op.getSingle(e)) ? truePart.getSingle(e) : falsePart.getSingle(e);
         return array;
     }
 

@@ -1,0 +1,11 @@
+test "is prime":
+	assert 3 is a prime number with "3 is prime"
+	assert 11 is a prime number with "11 is prime"
+	assert 4 is not a prime number with "4 is not prime"
+	assert 1 is not a prime number with "1 is not prime"
+	assert 10 is not a prime number with "10 is not prime"
+
+test "is divisible":
+	assert 10 is divisible by 2 with "10 is divisible by 2"
+	assert 9 is divisible by 3 with "9 is divisible by 3"
+	assert 10 is not divisible by 3 with "10 is not divisible by 3"

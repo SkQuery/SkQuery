@@ -1,0 +1,5 @@
+test "ExprArrayValue":
+	set {_list::*} to "a", "b", and "c"
+	assert index 0 of {_list::*} is "a" with "index 0 should be a"
+	assert index 1 of {_list::*} is "b" with "index 1 should be b"
+	assert index 2 of {_list::*} is "c" with "index 2 should be c"

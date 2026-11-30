@@ -1,0 +1,6 @@
+test "EffExecuteLambda":
+	set {skquery::lambda} to 0
+	do 3 times [add 1 to {skquery::lambda}]
+	assert {skquery::lambda} is 3 with "do 3 times should run the lambda 3 times, got %{skquery::lambda}%"
+	do [set {skquery::lambda} to 10]
+	assert {skquery::lambda} is 10 with "do should run the lambda once, got %{skquery::lambda}%"

@@ -1,0 +1,5 @@
+test "ExprKeyString":
+	set {_key} to random 10 char string from `a-z`
+	assert length of {_key} is 10 with "the random string should be 10 characters long"
+	set {_long} to random 16 long string from `a-z0-9`
+	assert length of {_long} is 16 with "the random long string should be 16 characters long"

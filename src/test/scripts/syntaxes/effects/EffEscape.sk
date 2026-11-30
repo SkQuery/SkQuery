@@ -1,0 +1,5 @@
+test "EffEscape":
+	set {_x} to 0
+	escape 1
+	set {_x} to 1
+	assert {_x} is 0 with "escape should skip the next line, got %{_x}%"

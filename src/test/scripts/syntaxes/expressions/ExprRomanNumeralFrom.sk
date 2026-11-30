@@ -1,0 +1,4 @@
+test "ExprRomanNumeralFrom":
+	assert arabic numeral of "XLII" is 42 with "XLII should be 42 in arabic numerals"
+	assert arabic numeral of "IX" is 9 with "IX should be 9 in arabic numerals"
+	assert arabic numeral of "V" is 5 with "V should be 5 in arabic numerals"

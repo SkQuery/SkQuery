@@ -1,67 +1,51 @@
 SkQuery
 =======
 
-Changes:
-- A lot of bug fixes
-- Made it work in versions 1.9-1.12+ (As tested)
-- Added tempo option to midi syntax `play midi %string% to %players% [at [tempo] %-number%]`
-- Added play midi from web link syntax `play midi from [(web[site]|link)] %string% to %players% [at [tempo] %-number%]`
-- Added stop for midi files `stop midi [id] %string%`
-- Updated the midi player for the new sounds.
-- Removed broken MySQL support (Might add my own methods later) You can use Skellett until then. Example and Example.
-- Added file existance condition file `[exist[(s|ance)] [at]] %string% or file %string% exists`
-- Removed some files that were not used
-- Removed lores, Skript 2.3+ has lores now.
-- Removed fireworks, I added them to Vanila Skript.
-- Removed SkQuery version expression, not needed.
-- Removed BookOf expression, Books are in Vanila Skript now.
-- Removed player visibility, it's in Skript.
-- Remove recipes, there are other addons with better support that SkQuery doesn't do well at.
-- Removed the custom syntax, if you want to do hackable things, try skript-mirror or skript-reflect (Updated skript-mirror)
-- Fixed 2.3 color issues
-- Fixed Yaml
-- Fixed getOnlinePlayers() crash
-- Fixed glowing itemtype
-- Fixed protocolib crash error
-- Fixed a bunch of null pointers
-- Fixed Time Relative not being able to be reset
-- Fixed pop firework effect but removed clientside ability. New syntax:
+A Skript addon for Paper, adding a collection of extra syntaxes and bug fixes on top of vanilla Skript.
+
+## Requirements
+
+- Java 21+
+- Paper 26.x (Minecraft 1.21.5+)
+- Skript 2.16.2+
+
+## Features
+
+- MIDI player with tempo, web links, and stopping:
+```skript
+play midi %string% to %players% [at [tempo] %-number%]
+play midi from [(website|link)] %string% to %players% [at [tempo] %-number%] [with id %string%]
+stop midi[s] [[with] id] %strings%
 ```
-(detonate|pop) %fireworkeffects% at %locations%
+- File existence condition:
+```skript
+file %string% exists
+existance of file %string% is true
 ```
-- Added the ability to do multiple lamba evaluates. New syntax:
+- Lambda effects with a repeat count:
+```skript
+do [%number% time[s]] %lambda%
 ```
-do [%-number% time[s]] %lambda%
+- Former movement location (uses `getFrom()` from the movement event):
+```skript
+[the] (past|former) move[ment] [location]
 ```
-- Added former movement location. Uses the getFrom() in the on any movement that never existed.
-`([the] (past|former) move[ment] [location]`
-```
-- Added settable relative option to the time relative syntax.
-```
-```
+- Player time with a settable relative option:
+```skript
 (relative|player) time of %player% [with relative %-boolean%]
-
-#or
-
 %player%'s (relative|player) time [with relative %-boolean%]
 ```
-- Fixed the where filter expression not working. (Throws some errors if the predicate contains an unknown expression/value. Looking into fixing that.)
-- Changed the any movement syntax from `[on] any movement` to `[on] any move[ment]`
-- Removed broken map support.
-- Removed the annoying startup message saying this is an unoffical build from Gatt's since it's not really needed.
-- Changed this syntax `blocks within %location% (to|and) %location%`
-- Added bStats metrics https://bstats.org/plugin/bukkit/SkQuery
-- Removed ProtocolLib as a dependency. Meaning these broken syntax don't exist anymore:
-```
-make %players% see %blocks% as %itemtype% permanently
-restore updates to %blocks% for %offlineplayers%
-restore all updates
-```
+- bStats metrics: https://bstats.org/plugin/bukkit/SkQuery
 
-But these syntax still work:
+## Removed syntaxes
 
-```
-make %players% see %block% as %itemtype%
-make %players% see lines of %block% as %string%, %string%, %string%[ and], %string%
-```
-https://www.spigotmc.org/resources/skquery.36631/
+These were removed because vanilla Skript covers them now:
+
+- `blocks within %location% (to|and) %location%` — covered by vanilla block/position expressions.
+- `blocks within %chunk%` — covered by vanilla chunk/block expressions.
+- Function default arguments (`%object% %object%`) — native to Skript 2.x.
+- Potion effect condition — duplicate of vanilla potion syntaxes.
+
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested with Skript's integration test system and where the test scripts live.

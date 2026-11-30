@@ -1,0 +1,4 @@
+test "EffEvaluateEffect":
+	delete {skquery::evaluate}
+	evaluate "set {skquery::evaluate} to 1"
+	assert {skquery::evaluate} is 1 with "evaluate should run the input string as an effect"

@@ -14,17 +14,17 @@ import org.bukkit.event.Event;
 public class ExprArrayValue extends SimpleExpression<Object> {
 
     private Expression<Number> index;
-    private Expression<Object> objects;
+    private Expression<?> objects;
     private Class<?> returnType = Object.class;
 
     @Override
     protected Object[] get(Event e) {
-        Object[] array = Collect.newArray(returnType, 1);
         Number n = index.getSingle(e);
         if (n == null) return null;
-        int index = n.intValue();
-        array[0] = objects.getAll(e)[index];
+        int i = n.intValue();
         try {
+            Object[] array = Collect.newArray(returnType, 1);
+            array[0] = objects.getAll(e)[i];
             return array;
         } catch (ArrayIndexOutOfBoundsException ex) {
             return null;
@@ -50,7 +50,9 @@ public class ExprArrayValue extends SimpleExpression<Object> {
 	@Override
     public boolean init(Expression<?>[] exprs, int matchedPattern, Kleenean isDelayed, SkriptParser.ParseResult parseResult) {
         index = (Expression<Number>) exprs[0];
-        objects = (Expression<Object>) exprs[1];
+        Expression<?> converted = exprs[1].getConvertedExpression(Object.class);
+        if (converted == null) return false;
+        objects = converted;
         returnType = objects.getReturnType();
         return true;
     }

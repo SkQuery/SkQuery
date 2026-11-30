@@ -1,0 +1,5 @@
+test "ExprIIf":
+	set {_x} to true "yes" : "no"
+	assert {_x} is "yes" with "the ternary expression should return the true branch"
+	set {_y} to false "yes" : "no"
+	assert {_y} is "no" with "the ternary expression should return the false branch"

@@ -1,0 +1,8 @@
+test "ExprComplicatedMath":
+	assert sqrt 16 is 4 with "the square root of 16 should be 4"
+	assert square root of 16 is 4 with "the square root of 16 should be 4"
+	assert sin 0 is 0 with "sin(0) should be 0"
+	assert cos 0 is 1 with "cos(0) should be 1"
+	assert 5 factorial is 120 with "5 factorial should be 120"
+	assert signum -5 is -1 with "the signum of -5 should be -1"
+	assert signum 5 is 1 with "the signum of 5 should be 1"

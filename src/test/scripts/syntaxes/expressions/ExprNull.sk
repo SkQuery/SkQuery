@@ -1,0 +1,4 @@
+test "ExprNull":
+	set {_x} to null
+	assert {_x} is not set with "setting a variable to null should unset it"
+	assert null is not set with "the null expression should have no value"

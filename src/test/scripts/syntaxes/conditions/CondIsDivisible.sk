@@ -1,0 +1,5 @@
+test "CondIsDivisible":
+	assert 10 is divisible by 5 with "10 should be divisible by 5"
+	assert 10 is not divisible by 3 with "10 should not be divisible by 3"
+	assert 7 isn't divisible by 2 with "7 isn't divisible by 2"
+	assert 0 is divisible by 5 with "0 should be divisible by any number"

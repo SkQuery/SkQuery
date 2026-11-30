@@ -28,9 +28,9 @@ public class EffExecuteLambda extends Effect {
 	@Override
 	protected void execute(Event event) {
 		LambdaEffect lambda = effect.getSingle(event);
-		Number number = times.getSingle(event);
 		if (lambda == null)
 			return;
+		Number number = times != null ? times.getSingle(event) : null;
 		if (number != null) {
 			for (int i = 0; i < number.intValue() ; i++) {
 				ExprInput.setInput(event, i);

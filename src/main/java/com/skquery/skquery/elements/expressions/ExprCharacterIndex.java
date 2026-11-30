@@ -13,7 +13,7 @@ import ch.njol.skript.lang.SkriptParser.ParseResult;
 import ch.njol.skript.lang.util.SimpleExpression;
 import ch.njol.util.Kleenean;
 
-@Patterns("char[acter][s] at [index] %numbers% (within|in) %strings%")
+@Patterns("char[acter][s] [at ] [index][ ] %numbers% (within|of) %strings%")
 public class ExprCharacterIndex extends SimpleExpression<String> {
 
 	private Expression<Number> indices;
@@ -43,7 +43,9 @@ public class ExprCharacterIndex extends SimpleExpression<String> {
 		List<String> characters = new ArrayList<>();
 		for (String string : strings.getArray(event)) {
 			for (Number index : indices.getArray(event)) {
-				characters.add("" + string.charAt(index.intValue()));
+				int i = index.intValue();
+				if (i >= 0 && i < string.length())
+					characters.add("" + string.charAt(i));
 			}
 		}
 		return characters.toArray(new String[characters.size()]);

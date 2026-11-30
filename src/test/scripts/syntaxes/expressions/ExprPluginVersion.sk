@@ -1,0 +1,6 @@
+test "ExprPluginVersion":
+	set {_skript} to version of "Skript"
+	assert {_skript} is set with "the version of Skript should be set"
+	set {_skquery} to version of "SkQuery"
+	assert {_skquery} is set with "the version of SkQuery should be set"
+	assert version of "NotAPlugin" is not set with "an unknown plugin should have no version"

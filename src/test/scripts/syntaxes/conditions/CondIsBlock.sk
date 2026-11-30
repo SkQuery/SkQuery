@@ -1,0 +1,4 @@
+test "CondIsBlock":
+	assert stone is a block with "stone should be a block"
+	assert stick is not a block with "stick should not be a block"
+	assert diamond sword is not a block with "a diamond sword should not be a block"

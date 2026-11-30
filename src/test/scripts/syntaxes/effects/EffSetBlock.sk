@@ -1,0 +1,6 @@
+test "EffSetBlock":
+	set {_loc} to spawn of world "world" ~ vector(0, 100, 0)
+	set block at {_loc} to stone with no updates
+	assert block at {_loc} is stone with "the block should have been set to stone without updates"
+	set block at {_loc} to air
+	assert block at {_loc} is air with "the block should have been cleaned up"

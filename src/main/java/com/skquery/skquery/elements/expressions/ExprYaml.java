@@ -20,9 +20,9 @@ import ch.njol.skript.lang.util.SimpleExpression;
 import ch.njol.util.Kleenean;
 import ch.njol.util.coll.CollectionUtils;
 
-@Patterns("yaml (1¦value|2¦nodes|3¦nodes with keys|4¦list) %string% from [file] %string%")
+@Patterns("yaml (value|nodes with keys|nodes|list) %string% from [file] %string%")
 public class ExprYaml extends SimpleExpression<Object>{
-	
+
 	private Expression<String> node, file;
 	private static enum States {
 		VALUE, NODES, NODES_KEYS, LIST
@@ -42,14 +42,11 @@ public class ExprYaml extends SimpleExpression<Object>{
 	@SuppressWarnings("unchecked")
 	@Override
 	public boolean init(Expression<?>[] e, int matchedPattern, Kleenean isDelayed, ParseResult parse) {
-		if (parse.mark == 1) {
-			state = States.VALUE;
-		} else if (parse.mark == 2) {
-			state = States.NODES;
-		} else if (parse.mark == 3) {
-			state = States.NODES_KEYS;
-		} else if (parse.mark == 4) {
-			state = States.LIST;
+		switch (matchedPattern) {
+			case 0: state = States.VALUE; break;
+			case 1: state = States.NODES_KEYS; break;
+			case 2: state = States.NODES; break;
+			default: state = States.LIST; break;
 		}
 		node = (Expression<String>) e[0];
 		file = (Expression<String>) e[1];
@@ -58,22 +55,12 @@ public class ExprYaml extends SimpleExpression<Object>{
 	
 	@Override
 	public String toString(Event e, boolean arg1) {
-		return "[skellett] (file|y[a]ml) [file] (1�value|2�node[s]|3�node[s with] keys|4�list) %string% (in|at|from) [file] %string%";
+		return "yaml value of " + node.toString(e, arg1) + " from file " + file.toString(e, arg1);
 	}
 	
 	@Override
 	protected Object[] get(Event e) {
-		File fileExistance = new File(file.getSingle(e));
-		if (file.getSingle(e).contains("/")) {
-			fileExistance = new File(file.getSingle(e).replaceAll("/'", File.separator));
-		}
-		if (!fileExistance.exists()) {
-			try {
-				createFileAndPath(fileExistance);
-			} catch (IOException error) {
-				error.printStackTrace();
-			}
-		}
+		File fileExistance = resolveFile(e);
 		FileConfiguration config = YamlConfiguration.loadConfiguration(fileExistance);
 		if (!config.contains(node.getSingle(e))) {
 			return null;
@@ -101,17 +88,7 @@ public class ExprYaml extends SimpleExpression<Object>{
 	
 	@Override
 	public void change(Event e, Object[] delta, Changer.ChangeMode mode){
-		File fileExistance = new File(file.getSingle(e));
-		if (file.getSingle(e).contains("/")) {
-			fileExistance = new File(file.getSingle(e).replaceAll("/'", File.separator));
-		}
-		if (!fileExistance.exists()) {
-			try {
-				createFileAndPath(fileExistance);
-			} catch (IOException error) {
-				error.printStackTrace();
-			}
-		}
+		File fileExistance = resolveFile(e);
 		FileConfiguration config = YamlConfiguration.loadConfiguration(fileExistance);
 		if (mode == ChangeMode.DELETE || mode == ChangeMode.RESET) {
 			config.set(node.getSingle(e), null);
@@ -144,12 +121,11 @@ public class ExprYaml extends SimpleExpression<Object>{
 			}
 		}
 		try {
-			File f = new File(file.getSingle(e));
-			if (!f.exists()) {
-				f.mkdirs();
-				f.createNewFile();
+			if (!fileExistance.exists()) {
+				fileExistance.getParentFile().mkdirs();
+				fileExistance.createNewFile();
 			}
-			config.save(f);
+			config.save(fileExistance);
 		} catch (IOException e1) {
 			e1.printStackTrace();
 		}
@@ -172,6 +148,22 @@ public class ExprYaml extends SimpleExpression<Object>{
 		return null;
 	}
 	
+	private File resolveFile(Event e) {
+		String path = file.getSingle(e);
+		File f = new File(path);
+		if (path.contains("/")) {
+			f = new File(path.replaceAll("/'", File.separator));
+		}
+		if (!f.exists()) {
+			try {
+				createFileAndPath(f);
+			} catch (IOException error) {
+				error.printStackTrace();
+			}
+		}
+		return f;
+	}
+
 	@SuppressWarnings("unused")
 	public static void createFileAndPath(File file) throws IOException {
 		if (!file.exists()) {

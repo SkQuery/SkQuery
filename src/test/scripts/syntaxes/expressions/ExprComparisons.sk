@@ -1,0 +1,13 @@
+test "ExprComparisons":
+	set {_x} to 1 === 1
+	assert {_x} is true with "1 === 1 should be true"
+	set {_y} to 2 > 1
+	assert {_y} is true with "2 > 1 should be true"
+	set {_z} to 1 < 2
+	assert {_z} is true with "1 < 2 should be true"
+	set {_w} to 2 >= 2
+	assert {_w} is true with "2 >= 2 should be true"
+	set {_v} to 1 <= 2
+	assert {_v} is true with "1 <= 2 should be true"
+	set {_u} to 1 == 1
+	assert {_u} is true with "1 == 1 should be true"

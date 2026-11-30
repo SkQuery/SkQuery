@@ -1,0 +1,5 @@
+test "ExprLambdaConcatenate":
+	set {_a} to checked ([1 is 1] -> [2 is 2])
+	assert {_a} is true with "the concatenated predicate should be true"
+	set {_b} to checked ([1 is 1] -> [2 is 3])
+	assert {_b} is false with "the concatenated predicate should be false"

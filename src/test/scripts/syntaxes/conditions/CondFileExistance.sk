@@ -1,0 +1,4 @@
+test "CondFileExistance":
+	assert file "plugins/Skript.jar" exists with "Skript.jar should exist on the test server"
+	assert file "plugins/SkQuery-DoesNotExist.jar" does not exist with "a missing plugin jar should not exist"
+	assert file "plugins/skript-tests-does-not-exist.txt" doesn't exist with "a missing file should not exist"

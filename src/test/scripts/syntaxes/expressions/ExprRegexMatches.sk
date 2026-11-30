@@ -1,0 +1,7 @@
+test "ExprRegexMatches":
+	set {_groups::*} to groups 1 of "hello world" matched against "hello (.*)"
+	assert {_groups::1} is "world" with "regex group 1 should capture world"
+	set {_digits::*} to groups 1 of "a1b2c3" matched against "([0-9])"
+	assert {_digits::1} is "1" with "the first digit group should be 1"
+	assert {_digits::2} is "2" with "the second digit group should be 2"
+	assert {_digits::3} is "3" with "the third digit group should be 3"

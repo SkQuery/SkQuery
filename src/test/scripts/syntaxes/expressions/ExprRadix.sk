@@ -1,0 +1,4 @@
+test "ExprRadix":
+	assert radix 2 of 10 is "1010" with "10 in base 2 should be 1010"
+	assert radix 16 of 255 is "ff" with "255 in base 16 should be ff"
+	assert radix 8 of 64 is "100" with "64 in base 8 should be 100"

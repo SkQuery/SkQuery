@@ -1,0 +1,5 @@
+test "ExprNthPrime":
+	# SkQuery treats 2 as non-prime, so counting starts at 3 (per CondIsPrime)
+	assert 1st prime is 3 with "the 1st counted prime should be 3"
+	assert 2nd prime is 5 with "the 2nd counted prime should be 5"
+	assert 5th prime is 13 with "the 5th counted prime should be 13"

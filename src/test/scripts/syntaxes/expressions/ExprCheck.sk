@@ -1,0 +1,5 @@
+test "ExprCheck":
+	set {_a} to checked [1 is 1]
+	assert {_a} is true with "the checked predicate should be true"
+	set {_b} to checked [1 is 2]
+	assert {_b} is false with "the checked predicate should be false"

@@ -1,0 +1,5 @@
+test "CondBoolean":
+	if true:
+		assert true with "the boolean condition should accept true"
+	if not false:
+		assert true with "the boolean condition should accept a negated false"

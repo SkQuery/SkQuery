@@ -1,0 +1,7 @@
+test "CondIsPrime":
+	assert 5 is a prime number with "5 should be prime"
+	assert 17 is a prime number with "17 should be prime"
+	assert 4 is not a prime number with "4 should not be prime"
+	assert 9 is not a prime number with "9 should not be prime"
+	assert 1 is not a prime number with "1 should not be prime"
+	assert 0 is not a prime number with "0 should not be prime"

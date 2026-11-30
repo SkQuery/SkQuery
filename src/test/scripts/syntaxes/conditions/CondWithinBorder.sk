@@ -1,0 +1,4 @@
+test "CondWithinBorder":
+	assert spawn of world "world" is within worldborder of world "world" with "spawn should be within the world border"
+	set {_far} to location(0, 0, 100000000, world("world"))
+	assert {_far} is not within worldborder of world "world" with "a location 100000000 blocks away should be outside the world border"

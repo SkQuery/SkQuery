@@ -1,0 +1,5 @@
+test "ExprRomanNumeralTo":
+	assert roman numeral of 42 is "XLII" with "42 should be XLII in roman numerals"
+	assert roman numeral of 9 is "IX" with "9 should be IX in roman numerals"
+	assert roman numeral of 5 is "V" with "5 should be V in roman numerals"
+	assert 42's roman numeral is "XLII" with "the possessive form should work too"

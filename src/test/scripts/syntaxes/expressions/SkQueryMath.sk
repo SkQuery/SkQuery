@@ -1,0 +1,29 @@
+test "modulus":
+	assert 5 mod 3 is 2 with "5 mod 3 should be 2"
+	assert 10 mod 4 is 2 with "10 mod 4 should be 2"
+	assert 7 mod 7 is 0 with "a number mod itself is 0"
+
+test "nth prime":
+	assert 1st prime is 3 with "first counted prime per SkQuery is 3 (2 is treated as non-prime)"
+	assert 2nd prime is 5 with "second counted prime per SkQuery is 5"
+	assert 5th prime is 13 with "fifth counted prime per SkQuery is 13"
+
+test "comparisons":
+	assert 1 === 1 is true with "strict equal of equal numbers is true"
+	assert 5 > 3 is true with "5 greater than 3 is true"
+	assert 3 < 5 is true with "3 less than 5 is true"
+	assert 5 >= 5 is true with "5 greater or equal to 5 is true"
+	assert 2 <= 3 is true with "2 less or equal to 3 is true"
+
+test "character index":
+	assert char 0 of "hello" is "h" with "index 0 is the first character"
+	assert char 4 of "hello" is "o" with "index 4 is the last character"
+
+test "array index":
+	assert index 0 of 1, 2, and 3 is 1 with "index 0 is the first element"
+	assert index 2 of 1, 2, and 3 is 3 with "index 2 is the third element"
+
+test "roman numeral":
+	assert 18's roman numeral is "XVIII" with "18 converts to XVIII"
+	assert roman numeral of 4 is "IV" with "4 converts to IV"
+	assert roman numeral of 2024 is "MMXXIV" with "2024 converts to MMXXIV"

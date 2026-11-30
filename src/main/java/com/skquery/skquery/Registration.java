@@ -21,6 +21,7 @@ import ch.njol.skript.lang.Condition;
 import ch.njol.skript.lang.Effect;
 import ch.njol.skript.lang.Expression;
 import ch.njol.skript.lang.ExpressionType;
+import ch.njol.skript.lang.Section;
 import ch.njol.skript.util.Utils;
 
 public class Registration {
@@ -71,7 +72,14 @@ public class Registration {
 				}
 				if (a instanceof Disabled) continue main;
 			}
-			if (Effect.class.isAssignableFrom(clazz)) {
+			if (Section.class.isAssignableFrom(clazz)) {
+				if (clazz.isAnnotationPresent(Patterns.class)) {
+					Skript.registerSection((Class<? extends Section>) clazz, ((Patterns) clazz.getAnnotation(Patterns.class)).value());
+					success++;
+				} else {
+					Bukkit.getLogger().info("[skQuery] " + clazz.getCanonicalName() + " is patternless and failed to register. This is most likely a code error.");
+				}
+			} else if (Effect.class.isAssignableFrom(clazz)) {
 				if (clazz.isAnnotationPresent(Patterns.class)) {
 					Skript.registerEffect((Class<? extends Effect>) clazz, ((Patterns) clazz.getAnnotation(Patterns.class)).value());
 					success++;
@@ -82,8 +90,6 @@ public class Registration {
 				if (clazz.isAnnotationPresent(Patterns.class)) {
 					Skript.registerCondition((Class<? extends Condition>) clazz, ((Patterns) clazz.getAnnotation(Patterns.class)).value());
 					success++;
-				} else if (!PropertyCondition.class.isAssignableFrom(clazz)) {
-					//Bukkit.getLogger().info("[skQuery] " + clazz.getCanonicalName() + " is patternless and failed to register. This is most likely a code error.");
 				}
 			} else if (Expression.class.isAssignableFrom(clazz)) {
 				if (clazz.isAnnotationPresent(Patterns.class)) {

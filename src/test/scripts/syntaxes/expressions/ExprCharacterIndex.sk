@@ -1,0 +1,8 @@
+test "ExprCharacterIndex":
+	set {_char} to char 0 of "hello"
+	assert {_char} is "h" with "the character at index 0 should be h"
+	set {_chars::*} to chars 1 and 3 of "hello"
+	assert {_chars::1} is "e" with "the character at index 1 should be e"
+	assert {_chars::2} is "l" with "the character at index 3 should be l"
+	set {_c2} to character at index 1 within "hello"
+	assert {_c2} is "e" with "long form uses zero-based indexing"

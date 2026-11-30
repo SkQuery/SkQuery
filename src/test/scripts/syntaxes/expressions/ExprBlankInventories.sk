@@ -1,0 +1,5 @@
+test "ExprBlankInventories":
+	set {_inv} to chest with 3 rows
+	assert {_inv} is set with "a chest with 3 rows should create an inventory"
+	set {_named} to chest with 3 rows named "test"
+	assert {_named} is set with "a named chest should create an inventory"

@@ -1,0 +1,5 @@
+test "EffBranch":
+	set {_x} to 0
+	branch 3:
+		add 1 to {_x}
+	assert {_x} is 3 with "branch should run the next line 3 times, got %{_x}%"
